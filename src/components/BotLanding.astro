@@ -41,7 +41,7 @@ const structuredData = {
         <h2>{c.hero.tagline}</h2>
         <p>{c.hero.body}</p>
         <div class="hero-actions">
-          <a class="button primary" href={downloads} data-download-cta data-href-mac={release.macos} data-href-windows={release.windowsSetup} data-href-linux={downloads+'#linux'} data-href-other={downloads} data-label-mac={c.hero.primary} data-label-windows={c.hero.primaryWindows} data-label-linux={c.hero.primaryLinux} data-label-other={c.nav.download}>
+          <a class="button primary" id="download" href={downloads} data-download-cta data-href-mac={release.macos} data-href-windows={release.windowsSetup} data-href-linux={downloads+'#linux'} data-href-other={downloads} data-label-mac={c.hero.primary} data-label-windows={c.hero.primaryWindows} data-label-linux={c.hero.primaryLinux} data-label-other={c.nav.download}>
             <Icon name="download" size={18}/><span data-download-label>{c.nav.download}</span>
           </a>
           <a class="button secondary" href="#product">{c.hero.tryDemo}<Icon name="arrow" size={18}/></a>
@@ -89,10 +89,5 @@ const structuredData = {
   <section class="wrap section faq-layout" id="faq" aria-labelledby="faq-title">
     <h2 id="faq-title">{c.nav.faq}</h2>
     <div class="faq-list">{c.faq.items.map(([question, answer],i) => <details id={i===3?'privacy':undefined}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
-  </section>
-  <section class="closing" id="download">
-    <h2>{t('开始使用 Caelis Bot','Get Caelis Bot')}</h2>
-    <a class="button primary" href={downloads}>{t('选择下载版本','Choose a download')}<Icon name="download" size={18}/></a>
-    <a class="inline-link" href={base+'docs/installation/'}>{t('安装指南','Installation guide')}<Icon name="arrow" size={17}/></a>
   </section>
 </SiteLayout>

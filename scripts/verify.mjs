@@ -96,7 +96,9 @@ for (const lang of ['en', 'zh-cn']) {
   assert.ok(catalogue.includes('SmartScreen'), `${route}: Windows signing note`);
   assert.equal(release.macos, '/download/macos/', 'macOS resolver belongs to this site');
   assert.ok(!html.includes('data-platform-summary'), 'Homepage omits technical platform footnotes');
-  const faqHtml = html.slice(html.indexOf('class="faq-list"'));
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main.slice(main.lastIndexOf('<section')), /^<section\b[^>]*\bid="faq"/, `${route}: FAQ ends the homepage`);
+  const faqHtml = main.slice(main.indexOf('class="faq-list"'));
   assert.equal((faqHtml.match(/<details(?:\s|>)/g) || []).length, c.faq.items.length, `${route}: FAQ count`);
   assert.ok(html.includes(c.faq.items[0][0]), `${route}: first FAQ`);
 

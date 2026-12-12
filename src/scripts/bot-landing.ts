@@ -24,6 +24,10 @@ document.documentElement.dataset.platform = platform;
 const downloadCtas = document.querySelectorAll<HTMLAnchorElement>(
   "[data-download-cta]",
 );
+// Older links from the main documentation use the former download section.
+if (location.hash === "#download" && downloadCtas.length) {
+  location.replace(downloadCtas[0].href);
+}
 for (const cta of downloadCtas) {
   const key =
     platform === "mac"

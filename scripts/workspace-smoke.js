@@ -18,6 +18,8 @@ async page => {
   try {
     for (const [path, width] of [['/zh-cn/', 390], ['/', 1280]]) {
       await page.setViewportSize({ width, height: 850 });
+      await page.goto(base + path + '#download');
+      await page.waitForURL(base + path + 'download/');
       await page.goto(base + path);
       await el('[data-reset]').click();
       await el('[data-jump="0"]').click();
@@ -57,7 +59,17 @@ async page => {
       await el('[data-reset]').click();
       verify(await el('[value=dusk]').isChecked(), 'Did not reset');
       verify(await page.evaluate(() => !localStorage.getItem('night-radio-palette')), 'Did not remove preference');
-      await el('[data-theme-toggle]').click();
+      for (let i = 0; i < 2; i++) {
+        const offset = await el('[data-theme-toggle] svg:visible').evaluate(icon => {
+          const center = element => {
+            const box = element.getBoundingClientRect();
+            return box.top + box.height / 2;
+          };
+          return center(icon) - center(document.querySelector('.header-inner'));
+        });
+        verify(Math.abs(offset) < 1, 'Theme icon is off center');
+        if (i === 0) await el('[data-theme-toggle]').click();
+      }
       const theme = await page.evaluate(() => document.documentElement.dataset.theme);
       await el('.language-link').click();
       await page.waitForURL(base + (path === '/' ? '/zh-cn/' : '/'));
