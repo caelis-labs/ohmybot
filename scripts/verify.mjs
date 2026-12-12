@@ -80,12 +80,12 @@ for (const lang of ['en', 'zh-cn']) {
   assert.ok(html.includes(c.metaTitle.replaceAll('&', '&amp;')), `${route}: localized title`);
 
 
-  for (const id of ['top', 'product', 'character', 'models', 'privacy', 'download', 'faq']) {
+  for (const id of ['top', 'product', 'character', 'models', 'memory', 'workers', 'a2ui', 'privacy', 'download', 'faq']) {
     assert.ok(html.includes(`id="${id}"`), `${route}: missing #${id}`);
   }
   const catalogue = await readFile(path.join(dist, route === '/' ? 'download/index.html' : 'zh-cn/download/index.html'), 'utf8');
   assert.ok(!html.includes('data-platform-card='), `${route}: homepage must not list all platforms`);
-  assert.equal((html.match(/data-download-cta/g) || []).length, 1, `${route}: one hero download action`);
+  assert.equal((html.match(/<a\b[^>]*\bdata-download-cta\b/g) || []).length, 1, `${route}: one hero download action`);
   for (const platform of c.download.platforms) {
     assert.ok(catalogue.includes(`data-platform-card="${platform.id}"`), `${route}: catalogue platform`);
   }
@@ -96,7 +96,9 @@ for (const lang of ['en', 'zh-cn']) {
   assert.ok(catalogue.includes('SmartScreen'), `${route}: Windows signing note`);
   assert.equal(release.macos, '/download/macos/', 'macOS resolver belongs to this site');
   assert.ok(!html.includes('data-platform-summary'), 'Homepage omits technical platform footnotes');
-  const faqHtml = html.slice(html.indexOf('class="faq-list"'));
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  assert.match(main.slice(main.lastIndexOf('<section')), /^<section\b[^>]*\bid="faq"/, `${route}: FAQ ends the homepage`);
+  const faqHtml = main.slice(main.indexOf('class="faq-list"'));
   assert.equal((faqHtml.match(/<details(?:\s|>)/g) || []).length, c.faq.items.length, `${route}: FAQ count`);
   assert.ok(html.includes(c.faq.items[0][0]), `${route}: first FAQ`);
 
@@ -136,11 +138,31 @@ for (const lang of ['en', 'zh-cn']) {
   } else {
     assert.ok(!/\<button[^>]*data-open-film/.test(html), 'Removed brand film must stay removed');
     assert.ok(!html.includes('<video'), 'Product demos must render as DOM, not video');
-    for (const kind of ['handoff', 'decisions', 'events']) assert.ok(html.includes(`data-product-demo="${kind}"`), `Missing code demo: ${kind}`);
-    assert.equal((html.match(/data-demo-control/g) || []).length, 0, 'Demos loop without playback controls');
+    for (const attr of ['data-jump', 'data-job', 'data-view']) {
+      for (const i of [0, 1, 2]) {
+        assert.equal(html.split(`${attr}="${i}"`).length, 2, `${route}: one ${attr} for task ${i}`);
+      }
+    }
+    for (const tone of ['dawn', 'dusk', 'tide']) {
+      assert.ok(html.includes(`value="${tone}"`), `${route}: missing palette ${tone}`);
+      assert.ok(files.has(`/coast-cover-${tone}.svg`), `missing ${tone} artwork`);
+    }
+    for (const marker of ['A2UI', 'Notebook', 'data-workbench', 'data-save', 'data-reset', 'name="remember"']) {
+      assert.ok(html.includes(marker), `${route}: missing ${marker}`);
+    }
+    for (const tone of ['dawn', 'dusk']) assert.ok(files.has(`/coast-${tone}.svg`));
+    const guide = await readFile(path.join(dist, route, 'docs/workspace/index.html'), 'utf8');
+    for (const i of [1, 2, 3, 4]) {
+      assert.ok(html.includes(`href="${route}docs/workspace/#section-${i}"`));
+      assert.ok(guide.includes(`id="section-${i}"`));
+    }
+    assert.ok(catalogue.includes(release.tag), `${route}: current download catalogue`);
+    assert.ok(html.includes(`"softwareVersion":"${release.version}"`));
+    assert.ok((await readFile(path.join(dist, route, 'docs/releases/index.html'), 'utf8')).includes(release.tag));
   }
 }
 
+assert.ok((await stat(path.join(dist, 'assets/bot/companion-idle-600.webp'))).size < 160_000, 'Hero image budget');
 for (const width of [600, 1000]) assert.ok((await stat(path.join(dist, `assets/bot/companion-${width}.webp`))).size < 160_000, 'Character image budget');
 for (const file of files) assert.ok(!/caelis-bot-(current|demo|film-v2)/.test(file), `Obsolete film: ${file}`);
 const js = [...files].filter(file => file.endsWith('.js'));

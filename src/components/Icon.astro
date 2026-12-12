@@ -1,6 +1,10 @@
 ---
 const { name = 'arrow', size = 20, ...rest } = Astro.props;
 const paths: Record<string, string> = {
+  reset: 'M3 11a9 9 0 1 1 2 7M3 4v7h7',
+  split: 'M3 4h18v16H3zM13 4v16',
+  layers: 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  branch: 'M4 7v9a3 3 0 0 0 3 3h8M4 12h6a3 3 0 0 0 3-3V7M2 3h4v4H2zM11 3h4v4h-4zM15 17h5v4h-5z',
   play: 'm9 5 11 7-11 7Z',
   expand: 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
   arrow: 'M4 12h15m-6-6 6 6-6 6',

@@ -1,6 +1,9 @@
 ---
 import GuidePage from '../../components/GuidePage.astro';
-export function getStaticPaths() { return [undefined,'installation','conversation','events','privacy','linux','releases','first-task','approvals','channels','appearance'].map(slug => ({params:{slug}})); }
-const slug = (Astro.params.slug || 'index') as 'index' | 'installation' | 'conversation' | 'events' | 'privacy' | 'linux' | 'releases' | 'first-task' | 'approvals' | 'channels' | 'appearance';
+import guides from '../../data/guides.json';
+export function getStaticPaths() {
+  return Object.keys(guides.en).map(key => ({ params: { slug: key === 'index' ? undefined : key } }));
+}
+const slug = (Astro.params.slug || 'index') as keyof typeof guides.en;
 ---
 <GuidePage lang="en" slug={slug} />

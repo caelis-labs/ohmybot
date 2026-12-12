@@ -10,11 +10,11 @@
         ],
         [
           "Part II · Everyday use",
-          "Learn to follow task cards, handle questions and approvals, and continue from your phone. Character and windows explains appearance and desktop space."
+          "The workspace guide covers runtimes, memory, Workers and A2UI cards. Continue with approvals, mobile messaging and appearance settings."
         ],
         [
           "Part III · Advanced topics and reference",
-          "Read Follow-up work for timed or result-based continuation. Data and permissions, Linux / WSL, and Version and downloads cover setup details and reference information."
+          "See reminders and follow-ups, data and permissions, Linux / WSL, and release information."
         ]
       ]
     ],
@@ -32,7 +32,7 @@
         ],
         [
           "3. Connect your account",
-          "Follow setup to connect Codex or Caelis. Install and sign in to these separately; Bot does not silently install them or sign in for you. Model providers may charge for usage."
+          "Choose an available runtime during setup, sign in as required and confirm a model. Some runtimes require a separate installation. Check your account plan for provider fees."
         ],
         [
           "4. Try a small task",
@@ -63,28 +63,20 @@
       ]
     ],
     "events": [
-      "Arrange follow-up work",
-      "Choose when to check and what should happen next.",
+      "Reminders and follow-ups",
+      "Choose when Bot should remind you or check back on a task.",
       [
         [
-          "Say what to wait for",
-          "For example: check periodically for a file and organize it when it arrives. You can also arrange a timed reminder or a follow-up after a task completes."
+          "Set a time",
+          "Specify a date, time and message. Try “Remind me to review the teaser on Friday at 3 pm.” Check the time in the confirmation."
         ],
         [
-          "Choose how to check",
-          "Use custom scripts or available tools from enabled Bot plugin connections—not a fixed handful of tools. They check the result; matching conditions wake the assistant to continue. No repeated model check-ins are needed while waiting."
+          "Follow up on work",
+          "Name the original task, the time to check and the result you need. Wait for the actual report before treating the work as complete."
         ],
         [
-          "Set it up once",
-          "Test the result first, then register the check, timing and condition. Scripts need authorization; tools use existing connections. Tools in unrelated runtimes are not automatically included."
-        ],
-        [
-          "Keep the computer running",
-          "Sleep pauses execution and quitting stops scheduling. Hiding the character or closing chat does not. Script checks are currently unavailable on Windows."
-        ],
-        [
-          "Change or cancel",
-          "Ask to change or cancel the specific arrangement. Registration is not proof of execution; check the actual result."
+          "Keep the host awake",
+          "Closing the chat window leaves reminders in place. Keep the host awake with Bot and the required runtime available."
         ]
       ]
     ],
@@ -134,15 +126,11 @@
       [
         [
           "Current version",
-          "The catalogue lists v0.18.2 (2026-10-22). Download endpoints resolve public stable release metadata, so the downloaded version may be newer."
+          "The catalogue reflects {version}. Downloads resolve the latest public stable release and may be newer."
         ],
         [
           "Before updating",
           "Finish current work and save anything needed before following the update prompt. Packages and checksums must match the same version."
-        ],
-        [
-          "Licensing",
-          "Code is Apache-2.0. Character assets have separate terms. The download page contains packages; the footer links to the character license."
         ]
       ]
     ],
@@ -156,7 +144,7 @@
         ],
         [
           "State the goal and constraints",
-          "For example: “Summarize these meeting notes into decisions and action items. Keep the owner of each action and flag anything uncertain.”\nFor editing tasks, explain what may change and what must stay unchanged."
+          "Try “Turn this script into a 30-second radio teaser. Keep the show name and airtime. Wait for approval before publishing.”"
         ],
         [
           "Follow the work",
@@ -164,7 +152,7 @@
         ],
         [
           "Review and continue",
-          "Check the result, then ask for changes in the same conversation—for example, “Group the actions by owner.” To stop ongoing work, name the task and ask Bot to stop it."
+          "Check the name and airtime, then ask for a revision such as “Move the airtime to the opening line.” To stop a running task, tell Bot which one to stop."
         ]
       ]
     ],
@@ -178,7 +166,7 @@
         ],
         [
           "How Bot handles them",
-          "With Codex, Bot uses your existing goals and preferences to answer task questions. It can also confirm actions you have authorized when it can verify the details.\nFor example, if you asked it to keep tests away from your personal inbox, it can choose a test inbox and explain why."
+          "Where the runtime supports automatic review, Bot can answer questions using your instructions and confirm verifiable actions within the scope you already authorized. Available permissions depend on the runtime."
         ],
         [
           "When you need to decide",
@@ -204,7 +192,7 @@
         ],
         [
           "Continue a task",
-          "Send new tasks, add instructions, answer questions and read results. Identify the work you mean, such as “Group the meeting notes from earlier by owner.”\nAttachment support and interaction options vary by channel. Use the options shown in the message."
+          "Send new tasks, add instructions, answer questions or read results. Specify the task, for example “Cut the radio teaser to 15 seconds.” A2UI cards appear as text here. Open the app to interact with them."
         ],
         [
           "Respond to decisions",
@@ -230,7 +218,29 @@
         ],
         [
           "Import a character",
-          "Import a supported character pack through Appearance settings. Character assets have their own licenses; check the included terms before sharing or redistributing them."
+          "Import a supported character pack in Appearance, then select it from the list."
+        ]
+      ]
+    ],
+    "workspace": [
+      "Workspace guide",
+      "Follow a weekly radio show from planning to delivery across multiple harness runtimes.",
+      [
+        [
+          "Choose runtimes for chat and Workers",
+          "Choose a chat runtime and model in Connections & Models. Workers can follow your chat settings or use their own. For example, plan the script in one runtime and delegate the cover to another with illustration tools.\nNew tasks use the options available on the target machine. Changing defaults leaves existing tasks on their original machine and runtime."
+        ],
+        [
+          "Keep decisions across sessions",
+          "Ask Bot to remember that every cover should be square and include the lighthouse and the sea. Review, edit or delete the Markdown notes in Notebook. Runtimes share these notes and keep separate session histories.\nSwitch back to continue an earlier conversation. Bot may start a fresh context for a long session during an extended idle period. Notes persist, and tasks and their records stay with the original session."
+        ],
+        [
+          "Manage each Worker",
+          "Give Bot the brief, materials and acceptance criteria together. Try “Read last week’s notes, prepare two covers and wait for my choice before exporting.” Bot assigns work, tracks progress, brings back questions and approvals, and collects the results.\nOpen a task to review its Worker, add instructions or stop just that task. Closing the pane leaves it running. To work remotely, connect to a separately authorized Bot and specify its machine."
+        ],
+        [
+          "Submit choices with A2UI",
+          "Desktop chat renders A2UI Express cards with images, forms and buttons in a single reply. Edit the show name or palette to update the preview locally. Your draft in the message box stays intact.\nSubmitting sends the current choices back to the session that created the card. If that session is unavailable, the card tells you. Opening history never resubmits a card. Weixin and Telegram display a text version."
         ]
       ]
     ]
@@ -246,11 +256,11 @@
         ],
         [
           "第二部分 · 日常使用",
-          "学习如何查看任务卡片、处理问题与审批，以及通过手机接着工作。桌面角色与窗口一章介绍如何调整外观和减少桌面占用。"
+          "工作台指南介绍如何选用不同运行时、延续项目记忆、管理 Worker 和操作 A2UI 卡片。后续章节介绍审批、手机接力和外观设置。"
         ],
         [
           "第三部分 · 进阶与参考",
-          "需要定时或等待结果后继续工作时，阅读“安排后续工作”。数据与权限、Linux / WSL、版本与下载提供对应的配置和参考说明。"
+          "查看提醒与跟进、数据与权限、Linux / WSL 及版本与下载说明。"
         ]
       ]
     ],
@@ -268,7 +278,7 @@
         ],
         [
           "3. 连接账号",
-          "按首次启动引导连接 Codex 或 Caelis。它们需要单独安装并完成登录，Bot 不会替你静默安装或登录。模型服务可能收费，请确认自己的账号方案。"
+          "在首次启动引导中选择可用的运行时，按提示完成登录并确认模型。部分运行时需要单独安装。模型服务可能收费，请确认自己的账号方案。"
         ],
         [
           "4. 试一件小事",
@@ -299,28 +309,20 @@
       ]
     ],
     "events": [
-      "安排后续工作",
-      "告诉它什么时候检查，什么情况下继续。",
+      "提醒与跟进",
+      "约定提醒时间，让 Bot 稍后回到原任务。",
       [
         [
-          "先说清楚要等什么",
-          "例如：“每隔一段时间看看文件到了没有，到了就整理。”也可以约定某个时间提醒，或等一项任务完成后继续检查结果。"
+          "设定时间",
+          "说清日期、时间和提醒内容，例如“周五下午三点提醒我检查电台预告”。核对确认消息里的时间。"
         ],
         [
-          "选择检查方式",
-          "支持自定义脚本，以及 Bot 已启用插件连接中的可用工具，并不是固定的几个工具。脚本或工具先检查结果，条件满足后才唤醒助手继续工作，等待期间无需模型反复询问。"
-        ],
-        [
-          "首次安排",
-          "先验证检查能得到需要的结果，再登记检查方式、频率和条件。脚本需经过授权；工具使用已有连接。它不会自动获得其他运行环境中的所有工具权限。"
+          "跟进任务",
+          "需要稍后查看结果时，指出原任务、复查时间和你关心的结果。安排成功后，仍要等到实际回报才能确认结果。"
         ],
         [
           "保持电脑运行",
-          "电脑休眠会暂停执行，退出应用会停止调度。隐藏角色或关掉对话窗口不影响安排。脚本检查目前不支持 Windows。"
-        ],
-        [
-          "调整或结束",
-          "直接告诉它修改或取消哪一项安排。登记成功不等于已经执行；以实际结果为准。"
+          "收起聊天窗口不会取消安排。运行 Bot 的电脑需要保持唤醒，Bot 和相应运行时需要可用。"
         ]
       ]
     ],
@@ -370,15 +372,11 @@
       [
         [
           "当前版本",
-          "本站下载目录展示 v0.18.2（2026-10-22）。下载入口会解析公开的稳定版发布元数据，实际下载版本可能比目录更新。"
+          "本站目录对应 {version}。下载入口会读取公开的稳定版发布信息，实际下载版本可能更新。"
         ],
         [
           "更新前",
           "完成当前工作，保存必要内容，再按应用提示更新。安装包和校验文件应来自同一版本。"
-        ],
-        [
-          "许可",
-          "代码使用 Apache-2.0；角色使用独立资产许可。下载页提供安装入口，页脚提供角色许可原文。"
         ]
       ]
     ],
@@ -392,7 +390,7 @@
         ],
         [
           "写清目标与要求",
-          "例如：“整理这份会议记录，列出决定和待办事项。每项待办保留负责人，不确定的信息标出来。”\n如果任务涉及修改，再补充哪些内容可以改、哪些必须保持原样。"
+          "例如“把这份节目脚本改成一段 30 秒的电台预告。保留节目名称和播出时间，先别发布”。"
         ],
         [
           "查看执行过程",
@@ -400,7 +398,7 @@
         ],
         [
           "检查结果并继续",
-          "收到结果后，核对关键内容。需要调整时直接接着说，例如“按负责人重新分组”。想结束正在执行的任务，请明确告诉 Bot 停止哪件事。"
+          "收到结果后，检查节目名和播出时间。需要调整时直接接着说，例如“把时间挪到开头”。想结束正在执行的任务，请明确告诉 Bot 停止哪件事。"
         ]
       ]
     ],
@@ -414,7 +412,7 @@
         ],
         [
           "Bot 如何代你处理",
-          "配合 Codex 时，Bot 会结合你已经交代的目标和偏好回答任务中的问题。对已经授权、且能核实细节的操作，它可以代为确认，让任务继续。\n例如，你已要求测试不要接入私人邮箱，Bot 就可以据此选择测试邮箱，并向你说明选择原因。"
+          "在支持自动审查的运行时中，Bot 可以根据你给出的目标和限制回答问题。对于已经授权且能核实的操作，Bot 可以在授权范围内代为确认。具体权限取决于运行时。"
         ],
         [
           "什么时候会来问你",
@@ -440,7 +438,7 @@
         ],
         [
           "在手机上接着做",
-          "可以发送新任务、补充要求、回答问题和查看结果。提到正在进行的工作时，说明是哪件事，例如“刚才那份会议记录，按负责人分组”。\n不同渠道支持的附件和交互方式可能不同，请以消息中的实际选项为准。"
+          "可以发送新任务、补充要求、回答问题和查看结果。说清是哪件事，例如“刚才的预告，改成 15 秒”。A2UI 卡片在消息中显示为文本，需要操作卡片时请回到应用。"
         ],
         [
           "处理需要你决定的事项",
@@ -466,7 +464,29 @@
         ],
         [
           "导入自己的角色",
-          "在外观设置中导入支持的角色内容包。角色资源使用独立的资产许可；分享或再分发前，请查看该角色附带的许可说明。"
+          "在外观设置中导入支持的角色内容包，再从列表中选择该角色。"
+        ]
+      ]
+    ],
+    "workspace": [
+      "工作台指南",
+      "以一档每周更新的电台节目为例，看看 Caelis Bot 如何让多个运行时接力完成一次制作。",
+      [
+        [
+          "为对话和 Worker 选择运行时",
+          "在「连接与模型」中选择对话使用的运行时和模型。Worker 可以沿用这套配置，也可以单独选择。比如，用一个运行时讨论节目脚本，再把封面制作交给具备绘图工具的运行时。\n给新任务选择模型时，以执行机器提供的选项为准。更改默认设置不会让已有任务换机器或换运行时。"
+        ],
+        [
+          "让项目约定跨会话保留",
+          "试着说“记住这档节目的封面用正方形构图，保留灯塔和海面”。在 Notebook 里查看保存的 Markdown 笔记，可以直接修改或删除。不同运行时共享这些笔记，各自保留会话历史。\n切回原运行时可以接着聊。对话很长时，Bot 可以在长时间无人使用的空档换新上下文。笔记仍然保留，任务和执行记录仍归原会话。"
+        ],
+        [
+          "跟进每个 Worker",
+          "把目标、素材和验收要求放在同一条消息里，例如“查阅上期笔记，做两版封面，等我选好再导出”。Bot 分派工作、跟踪进度，在需要你决定时带回问题或审批，最后汇总结果。\n点开任务条就能查看对应 Worker 的过程、补充要求或停止该任务。收起面板不会中断工作。要在另一台机器上执行，先取得对方授权，再明确指定目标机器。"
+        ],
+        [
+          "在 A2UI 卡片里确认选择",
+          "桌面对话能直接展示 A2UI Express 卡片，把图片、表单和操作按钮放在同一条回复里。改节目名、切换配色时，预览在本地更新，输入框里的草稿保持不变。\n点击提交后，当前选择会作为消息发回生成卡片的会话。原会话不可用时，卡片会提示你。重新打开历史不会重复发送。微信和 Telegram 展示卡片的文本内容。"
         ]
       ]
     ]

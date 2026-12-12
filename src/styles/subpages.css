@@ -96,3 +96,12 @@
 }
 #linux{padding-bottom:8px;}
 .download-center{padding-bottom:28px;}
+
+.download-intro a{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:16px;min-height:44px;}
+@media(max-width:400px){
+  .subpage-header{padding-inline:14px;gap:8px;}
+  .subpage-brand{gap:6px;}
+  .subpage-brand>span:first-of-type{margin:0 2px;}
+  .subpage-header nav{gap:8px;}
+}
+@media(max-width:355px){.subpage-brand>span{display:none;}}

@@ -7,7 +7,9 @@ const c = content[lang];
 const zh = lang === 'zh-cn';
 const guide = `${zh ? '/zh-cn' : ''}/docs/`;
 const nav = [
-  { label: c.nav.docs, href: guide, external: false },
+  { label: c.nav.product, href: '#product' },
+  { label: c.nav.features, href: '#character' },
+  { label: c.nav.docs, href: guide },
 ];
 ---
 <a class="skip-link" href="#main">{c.misc.skip}</a>
@@ -15,14 +17,11 @@ const nav = [
   <div class="header-inner">
     <a class="brand" href={zh ? '/zh-cn/' : '/'} aria-label={c.misc.home}>
       <img src="/favicon-64.png" width="32" height="32" alt="" />
-      <span>CaelisBot<span class="brand-dot">.</span></span>
+      <span>Caelis Bot<span class="brand-dot">.</span></span>
     </a>
     <nav class="desktop-nav" aria-label={zh ? '主导航' : 'Main navigation'}>
       {nav.map(item => (
-        <a href={item.href} aria-label={item.external ? `${item.label} (${zh ? '新窗口' : 'opens in a new tab'})` : undefined} target={item.external ? '_blank' : undefined} rel={item.external ? 'noreferrer' : undefined}>
-          {item.label}
-          {item.external && <Icon name="external" size={13} />}
-        </a>
+        <a href={item.href}>{item.label}</a>
       ))}
       <a href={zh ? '/zh-cn/download/' : '/download/'}>{c.nav.download}</a>
     </nav>
@@ -44,10 +43,7 @@ const nav = [
   <nav class="mobile-nav" id="mobile-nav" aria-label={zh ? '移动导航' : 'Mobile navigation'} data-nav-panel hidden>
     <div class="mobile-nav-inner">
       {nav.map(item => (
-        <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noreferrer' : undefined}>
-          {item.label}
-          {item.external && <Icon name="external" size={14} />}
-        </a>
+        <a href={item.href}>{item.label}</a>
       ))}
       <a href={zh ? '/zh-cn/download/' : '/download/'}>{c.nav.download}</a>
     </div>

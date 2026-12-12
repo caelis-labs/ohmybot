@@ -1,32 +1,21 @@
 {
   "en": {
-    "metaTitle": "CaelisBot — Desktop AI Companion & Agent for macOS, Windows, Linux",
-    "metaDescription": "A companion on your desktop to share the work and follow it through. It remembers your instructions and comes back when a decision needs you.",
+    "metaTitle": "Caelis Bot · One workspace for multiple harnesses",
+    "metaDescription": "Connect multiple harness runtimes, keep long-running sessions and editable notes, and let Caelis Bot coordinate Workers. Use interactive A2UI cards right in chat.",
     "nav": {
-      "product": "What it does",
-      "models": "Models",
-      "privacy": "Privacy",
+      "product": "Demo",
       "faq": "FAQ",
       "docs": "Docs",
-      "github": "GitHub",
-      "download": "Download"
+      "download": "Download",
+      "features": "Features"
     },
     "hero": {
       "primary": "Download for macOS",
       "primaryWindows": "Download for Windows",
       "primaryLinux": "Install on Linux",
-      "stage": {
-        "saved": "Saved to Notebook"
-      }
-    },
-    "models": {
-      "cta": "Explore the guide"
-    },
-    "privacy": {
-      "cta": "Read the privacy notes"
-    },
-    "demo": {
-      "note": "Brand film · illustrative, not a live recording"
+      "tagline": "One workspace for multiple harnesses.",
+      "body": "Choose a runtime for each job. Caelis Bot keeps your project notes, coordinates Workers and brings results back to chat.",
+      "tryDemo": "Try demo"
     },
     "download": {
       "platforms": [
@@ -36,8 +25,8 @@
           "meta": "Apple Silicon",
           "primary": "Download .dmg",
           "note": "Developer ID signed and notarized.",
-          "requirements": "macOS 12 or later · Apple Silicon",
-          "extra": "Computer Use requires macOS 14 or later.",
+          "requirements": "macOS 13.3 or later · Apple Silicon",
+          "extra": "Computer Use requires macOS 14.2 or later.",
           "secondary": "Installation guide"
         },
         {
@@ -46,7 +35,7 @@
           "meta": "x64 · Unsigned",
           "primary": "Download installer",
           "secondary": "Portable ZIP",
-          "note": "Unsigned build. SmartScreen may warn; choose More info → Run anyway.",
+          "note": "The Windows build is unsigned. Check the download source.",
           "requirements": "Windows 10 22H2 or later · x64 · WebView2"
         },
         {
@@ -61,35 +50,24 @@
       ]
     },
     "faq": {
-      "eyebrow": "GOOD TO KNOW",
-      "title": "Before you say hello.",
       "items": [
         [
-          "I already use AI. What does Bot add?",
-          "If you keep several AI conversations open and bounce between progress updates and questions, Bot can take that work off your hands. It remembers your instructions, uses them to answer questions along the way, and handles approvals you’ve already authorized. Want to step in? Open a task card to return to the original conversation."
+          "Do I have to set up every runtime?",
+          "Start with one available runtime in Connections & Models and sign in. Workers can follow your chat settings or use a different runtime and model. Options depend on the machine running the work."
         ],
         [
-          "Where do my chats and files go?",
-          "Your chat history and notes stay on your computer. When an online model works on a task, the relevant conversation and file contents are sent to the model service you choose. Messages sent through WeChat or Telegram also pass through that platform. You choose which models and connections to use in Settings."
+          "Does work continue if I close the window?",
+          "You can close chat, hide the character or leave the browser while accepted work continues. Keep the host awake with Bot and the relevant runtimes running."
         ],
         [
-          "Will it stop if I close the window?",
-          "No. Close the chat, tuck away a task card, or hide the character—the work keeps going. You can get on with your day and check back for the result. Keep your computer awake and Bot running; it can’t keep watch while your computer is asleep or Bot is closed."
+          "Can I follow up from my phone?",
+          "Pair Weixin or Telegram to receive results and send instructions. Messaging channels show readable text versions of A2UI cards. Return to the app to interact with a card."
         ],
         [
-          "Can I change the character—or move it out of the way?",
-          "Of course. Drag it somewhere else, make it smaller, or hide it for a while. Your tasks keep running. To try another look, choose a character or outfit in Settings → Appearance, or import your own character."
+          "Where do my conversations and notes live?",
+          "History and Notebook live on the machine running Bot. Online models receive relevant messages and attachments. Remote tasks require a separately authorized connection and use the remote machine’s own accounts and files."
         ]
-      ],
-      "guide": "Read the setup guide",
-      "guideHref": "docsInstallation"
-    },
-    "film": {
-      "label": "Watch the 48-second film",
-      "close": "Close film",
-      "captions": "Subtitles",
-      "fullscreen": "Fullscreen",
-      "note": "Brand film · illustrative, not a live recording"
+      ]
     },
     "misc": {
       "skip": "Skip to content",
@@ -97,111 +75,52 @@
       "closeMenu": "Close menu",
       "switchLanguage": "切换到中文",
       "switchTheme": "Switch theme",
-      "home": "CaelisBot home",
-      "copied": "Copied",
-      "released": "Released",
-      "demoLabel": "Demo workspace",
-      "illustrative": "Illustrative interface · synthetic data",
-      "otherPlatforms": "Other platforms"
+      "home": "Caelis Bot home",
+      "copied": "Copied"
     },
     "experience": {
-      "promise": [
-        "Hand it off.",
-        "Get on with your day."
-      ],
-      "intro": "A companion on your desktop to share the work and follow it through. It remembers your instructions and comes back when a decision needs you.",
-      "storyTitle": [
-        "Fewer windows to watch.",
-        "Less work to chase."
-      ],
-      "steps": [
-        {
-          "title": "Open when you need it.\nHide when you don’t.",
-          "body": "One card takes you back to the work.\nHide the window. The task keeps running.",
-          "link": "See how tasks work"
-        },
-        {
-          "title": "You gave it the task.\nYou don’t have to stay.",
-          "body": "Long tasks bring up new questions.\nIt works from your original goal and asks when a decision needs you.",
-          "link": "When it asks for your help"
-        },
-        {
-          "title": "Tests finish. It takes the next step.",
-          "body": "Tests fail? Read the logs and fix it.\nAll passed? Review the changes and report back.\nNo refreshing. No follow-up prompt.",
-          "link": "See how to arrange it"
-        }
-      ],
-      "ownershipTitle": [
-        "Leave the computer home.",
-        "Take the conversation with you."
-      ],
-      "modelsTitle": "Think of it. Send it.",
-      "modelsBody": "Send a message from WeChat or Telegram. Pick up where you left off, without remote login or hunting for windows.",
-      "memoryTitle": "Your decision, when it matters.",
-      "memoryBody": "It handles what your instructions already cover. Questions and new permissions come to your phone, so you can answer and let work continue.",
-      "memoryLine": "“Make a first draft and send it over when ready.”",
-      "downloadTitle": "Let it help with the next thing.",
-      "downloadNote": "Free, Apache-2.0 code. Bring your own model account; provider charges may apply. Codex installs separately.",
-      "queue": [
-        "Fix the login issue",
-        "Organize these notes too",
-        "Remind me to review tomorrow"
-      ],
-      "queueStates": [
-        "Working",
-        "Organizing",
-        "Scheduled"
-      ],
-      "decisionContext": "A question during the work",
-      "decisionQuestion": "Should I change the other pages too?",
-      "decisionAnswer": "Your companion: Fix login. Leave the rest.",
-      "decisionResult": "Your instructions carried forward",
-      "remoteMessage": "How is the report? Send over anything that needs my decision.",
-      "remoteReply": "The report is ready. One decision still needs you.",
-      "ownershipIntro": "Send the next task from your phone. Progress, questions and results come back to the chat you’re already using.",
-      "channelNote": "Automatic answers and authorized confirmations currently work with Codex. Remote work needs the computer running and online; WeChat and Telegram are supported.",
-      "workerTask": "Fix website login",
-      "workerRunning": "Working on it",
-      "attach": "Open conversation",
-      "hideTerminal": "Hide window",
-      "terminalLine": "Checking that login takes you back to the home page…",
-      "terminalNote": "The same work, right where you left it",
-      "hiddenNote": "Window hidden. Work still going.",
-      "eventTitle": "Tests finish. Review follows.",
-      "eventTool": "Check remote test results",
-      "eventCondition": "Passed → review changes",
-      "eventWake": "Failed → read logs and fix",
-      "eventNote": "Custom script or tool checks · Example workflow"
+      "title": "Pick up where you left off.",
+      "features": [
+        [
+          "Mix and match runtimes",
+          "Harnesses",
+          "Plan in one runtime and run background tasks in another. Each manages its models, tools and permissions. Changing your defaults leaves ongoing work in its original environment."
+        ],
+        [
+          "Persistent memory and long-running sessions",
+          "Memory",
+          "Each runtime keeps its own session history so you can switch back and continue. Shared Markdown notes carry preferences and decisions across sessions. Read, edit or delete them at any time."
+        ],
+        [
+          "Worker orchestration from start to finish",
+          "Workers",
+          "Bot delegates work, tracks progress, routes questions and approvals, and brings the results together. Open a Worker to add instructions, review changes or stop just that task."
+        ],
+        [
+          "Interactive A2UI replies",
+          "A2UI",
+          "Replies can include forms, choices and previews. Adjust values on a card, then explicitly submit your selection as a message to the session that created it."
+        ]
+      ]
     }
   },
   "zh-cn": {
-    "metaTitle": "CaelisBot — 桌面 AI 助手与 AI 伙伴，支持 macOS / Windows / Linux",
-    "metaDescription": "桌面上多一位伙伴，替你安排任务、跟进进展。你交代过的，它记着；需要你拿主意的，再来找你。",
+    "metaTitle": "Caelis Bot · 一个工作台，编排多种 Harness",
+    "metaDescription": "在 Caelis Bot 中连接多种运行时，管理长期会话和可编辑的记忆。由 Bot 全程跟进 Worker，在对话中用 A2UI 卡片查看和调整结果。",
     "nav": {
-      "product": "能做什么",
-      "models": "模型",
-      "privacy": "隐私",
+      "product": "交互演示",
       "faq": "常见问题",
       "docs": "文档",
-      "github": "GitHub",
-      "download": "下载"
+      "download": "下载",
+      "features": "功能"
     },
     "hero": {
       "primary": "下载 macOS 版",
       "primaryWindows": "下载 Windows 版",
       "primaryLinux": "安装 Linux 版",
-      "stage": {
-        "saved": "已存入 Notebook"
-      }
-    },
-    "models": {
-      "cta": "使用指南"
-    },
-    "privacy": {
-      "cta": "阅读隐私说明"
-    },
-    "demo": {
-      "note": "品牌短片 · 示意内容，非现场录屏"
+      "tagline": "一个工作台，编排多种 Harness。",
+      "body": "为对话和后台任务分别选择运行时。Caelis Bot 记住项目约定，调度 Worker，把结果带回对话。",
+      "tryDemo": "体验工作台"
     },
     "download": {
       "platforms": [
@@ -211,8 +130,8 @@
           "meta": "Apple Silicon",
           "primary": "下载 .dmg",
           "note": "Developer ID 签名并完成公证。",
-          "requirements": "macOS 12 或更高版本 · Apple Silicon",
-          "extra": "电脑操作功能需要 macOS 14 或更高版本。",
+          "requirements": "macOS 13.3 或更高版本 · Apple Silicon",
+          "extra": "电脑操作功能需要 macOS 14.2 或更高版本。",
           "secondary": "安装指南"
         },
         {
@@ -221,7 +140,7 @@
           "meta": "x64 · 未签名",
           "primary": "下载安装版",
           "secondary": "免安装 ZIP",
-          "note": "安装包尚未签名。SmartScreen 可能提示；选择“更多信息 → 仍要运行”。",
+          "note": "Windows 版尚未签名，请核对下载来源。",
           "requirements": "Windows 10 22H2 或更高版本 · x64 · WebView2"
         },
         {
@@ -236,35 +155,24 @@
       ]
     },
     "faq": {
-      "eyebrow": "开始之前",
-      "title": "打个招呼之前。",
       "items": [
         [
-          "我已经在用 AI 了，Bot 还能帮我什么？",
-          "如果你经常开着几个 AI 对话，来回看进度、回答问题，Bot 就能替你接手这些琐事。你交代过的要求，它会记着；任务中途遇到问题，它按这些要求答复，已授权的操作也能代你确认。想自己看看，点开任务卡片就能回到原来的对话。"
+          "需要把所有运行时都配置好吗？",
+          "先在「连接与模型」里选一个可用的运行时，完成登录就能开始。后台任务可以沿用主对话的配置，也能单独选择运行时和模型。可用选项取决于执行机器。"
         ],
         [
-          "我的聊天和文件会被传到哪里？",
-          "聊天记录和笔记保存在你的电脑上。用在线模型处理任务时，相关对话和用到的文件内容会发给你选择的模型服务；用微信、Telegram 联系 Bot 时，消息也会经过对应的平台。你可以在设置里选择用哪些模型和连接。"
+          "关闭窗口，工作还会继续吗？",
+          "收起聊天、隐藏角色或关闭浏览器，已接收的任务仍会继续。执行机器需要保持唤醒，Bot 和相关运行时也要保持运行。"
         ],
         [
-          "我把窗口关了，它会不会停下来？",
-          "不会。关掉聊天窗口、收起任务卡片，或者把角色藏起来，任务都会继续。你可以去忙别的，回来再看结果。记得让电脑保持唤醒、Bot 保持运行；电脑睡着或退出 Bot 后，它就没法继续帮你盯着了。"
+          "可以从手机跟进吗？",
+          "配对微信或 Telegram 后，可以接收结果、补充要求。A2UI 卡片在消息渠道中以可读文本显示，需要操作卡片时请回到应用。"
         ],
         [
-          "小伙伴能换个样子吗？挡住我工作了怎么办？",
-          "当然。拖一拖就能挪位置，也可以缩小或暂时隐藏，任务照常进行。想换个样子，去“设置 → 外观”选角色和服装，也能导入你自己的角色。"
+          "对话和笔记存在哪里？",
+          "历史和 Notebook 保存在运行 Bot 的机器上。使用在线模型时，相关对话和附件会发送给你选择的服务。远程任务需要单独授权，使用远端机器自己的账号和文件。"
         ]
-      ],
-      "guide": "阅读安装指南",
-      "guideHref": "docsInstallation"
-    },
-    "film": {
-      "label": "观看 48 秒短片",
-      "close": "关闭短片",
-      "captions": "字幕",
-      "fullscreen": "全屏",
-      "note": "品牌短片 · 示意内容，非现场录屏"
+      ]
     },
     "misc": {
       "skip": "跳转到正文",
@@ -272,81 +180,33 @@
       "closeMenu": "关闭菜单",
       "switchLanguage": "Switch to English",
       "switchTheme": "切换主题",
-      "home": "CaelisBot 首页",
-      "copied": "已复制",
-      "released": "发布于",
-      "demoLabel": "界面示意",
-      "illustrative": "界面示意 · 合成数据",
-      "otherPlatforms": "其他平台"
+      "home": "Caelis Bot 首页",
+      "copied": "已复制"
     },
     "experience": {
-      "promise": [
-        "事情交给它，",
-        "不必一直守着。"
-      ],
-      "intro": "桌面上多一位伙伴，替你安排任务、跟进进展。你交代过的，它记着；需要你拿主意的，再来找你。",
-      "storyTitle": [
-        "少守几个窗口，",
-        "少操几份心。"
-      ],
-      "steps": [
-        {
-          "title": "想看就打开，\n看完就收起。",
-          "body": "一张卡片，回到正在做的事。\n窗口收起来，任务继续跑。",
-          "link": "看看任务怎么用"
-        },
-        {
-          "title": "交代过了，\n就不用一直守着。",
-          "body": "长任务做到一半，难免遇到问题。\n它按原有目标接着处理，需要你决定时再来问。",
-          "link": "了解它何时会问你"
-        },
-        {
-          "title": "测试跑完，它接着收尾。",
-          "body": "测试失败，查日志继续修。\n全部通过，检查改动再汇报。\n不用你等着刷新，也不用回来催。",
-          "link": "看看怎样安排"
-        }
-      ],
-      "ownershipTitle": [
-        "电脑留在家里，",
-        "事情带着走。"
-      ],
-      "modelsTitle": "路上想到，随手交代。",
-      "modelsBody": "用微信、Telegram 发条消息，事情就接上了。不用远程登录，也不用找回电脑上的窗口。",
-      "memoryTitle": "该你决定时，再找你。",
-      "memoryBody": "能按已有要求处理的，它先处理。需要你补充信息或授权的，发到手机上，答完接着做。",
-      "memoryLine": "“先做第一版，完成后发我看看。”",
-      "downloadTitle": "下一件事，让它帮你。",
-      "downloadNote": "代码以 Apache-2.0 开源，免费下载。需自备模型账号，模型费用另计；Codex 需另行安装。",
-      "queue": [
-        "修一下登录问题",
-        "再整理这份资料",
-        "明早提醒我复查"
-      ],
-      "queueStates": [
-        "执行中",
-        "整理中",
-        "已安排"
-      ],
-      "decisionContext": "做事途中，一个问题",
-      "decisionQuestion": "要顺便改一下其他页面吗？",
-      "decisionAnswer": "它替你答：先修登录，其他地方不改。",
-      "decisionResult": "按你的要求，继续处理",
-      "remoteMessage": "报告怎么样了？顺便把要确认的事发给我。",
-      "remoteReply": "报告已整理，这里还有一个决定需要你。",
-      "ownershipIntro": "出门后，用手机发来下一件事。进度、问题和结果，回到你正在用的聊天里。",
-      "channelNote": "自动代答与授权内确认目前适用于 Codex。远程工作需电脑保持运行并联网；支持微信与 Telegram。",
-      "workerTask": "修好网站登录",
-      "workerRunning": "正在处理",
-      "attach": "打开对话",
-      "hideTerminal": "收起窗口",
-      "terminalLine": "正在检查：登录后能否正常回到首页…",
-      "terminalNote": "接着原来的工作，不用重新开始",
-      "hiddenNote": "窗口收起来了，事情还在做。",
-      "eventTitle": "测试跑完，接着验收",
-      "eventTool": "检查远端测试结果",
-      "eventCondition": "全部通过 → 检查改动",
-      "eventWake": "有失败 → 分析日志，继续修复",
-      "eventNote": "自定义脚本或工具检查 · 示例流程"
+      "title": "从上次的对话接着做。",
+      "features": [
+        [
+          "为不同任务选择运行时",
+          "多 Harness",
+          "用一个运行时讨论方案，让另一个处理后台任务。模型、工具和权限由各自的运行时管理。更改默认设置只影响新任务。"
+        ],
+        [
+          "持久记忆与长期会话",
+          "长期记忆",
+          "每个运行时保留自己的会话历史，切回来就能接着聊。偏好和项目约定可以写进共享的 Markdown 笔记，随时查看、修改或删除。"
+        ],
+        [
+          "从分派到交付，全程托管 Worker",
+          "任务编排",
+          "Bot 分派任务、跟踪进度，把问题和审批送回对话，最后汇总结果。打开任一 Worker 就能补充要求、查看改动或单独停止它。"
+        ],
+        [
+          "在对话里操作 A2UI 卡片",
+          "A2UI",
+          "图片、表单和按钮可以出现在同一条回复里。改参数时在本地看预览，点击提交后，选择才会作为消息发回原会话。"
+        ]
+      ]
     }
   }
 }

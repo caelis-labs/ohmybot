@@ -4,19 +4,21 @@
 
 The site uses the released Caelis character artwork, not a product screenshot. Source: `caelis-labs/caelis-bot`, v0.15.2, `c6579eecb9da57a91090174b9a414750a3e3ef4f`, `frontend/public/models/caelis-garden-outfit-v1.glb`. The model, identity and materials are unchanged; the original website Blender camera/light setup renders its idle pose, then WebP derivatives are resized/compressed. Asset license and upstream attribution remain in `public/assets/bot/`.
 
-The redesigned page uses the full, proportionate character as the hero anchor and inside the Worker card illustration. CSS transforms do not change its anatomy, pose or rig. The small Bot mark remains the existing owner-selected logo.
+## Night Radio
 
-## Product illustrations
+The homepage uses the existing full-body idle render, chat avatar and site mark. The site generates an original coastal landscape with `src/pages/coast-[scene].svg.ts`. The English and Chinese social cards are 1200 × 630 renders of the dark hero with navigation, controls and body copy hidden.
 
-The three scroll-story scenes are **HTML/CSS illustrations with synthetic data**, not native screenshots. They are labelled “Illustrative interface · synthetic data” / “界面示意 · 合成数据”. The interactive Attach/hide terminal card, Bot answering a Codex Worker, and tool-result condition flow explain workflows without claiming measured execution speed or exact native UI fidelity.
+The Night Radio project, conversation, saved brief, runtime labels and Worker statuses are fictional. The site implements a local HTML form to demonstrate A2UI interactions and a canvas to export the visitor’s design. No native application session, task history or user-provided screenshot is bundled.
 
-`TODO(real-capture)` in `BotLanding.astro` marks the intended native-media replacement. Any replacement must use synthetic data, be reviewed for privacy, and update alternative text and provenance before the illustrative label changes.
+## Historical media
+
+The following records describe an older presentation. The current homepage embeds no film.
 
 ## V3.1 film
 
 English and Chinese, each with a 1920×1080 desktop and separately composed 1080×1350 mobile cut: 48 seconds, H.264/yuv420p, 30 fps, no audio. Twelve integrated files and exact SHA-256 values are recorded in `src/data/bot-media.json`. These are creative compositions of the released character and fictional example workflows, not native recordings or measured execution-speed claims.
 
-The film is retained as a **secondary brand film**, not as the page's product proof. It is explicitly labelled “Brand film · illustrative, not a live recording” / “品牌短片 · 示意内容，非现场录屏”. `TODO(real-demo)` marks the intended replacement: a 20–30 second native screen recording of Worker assignment → Bot answering a Worker question → Attach/hide while the task continues.
+The film was previously used as a **secondary brand film**, not as the page's product proof. It is explicitly labelled “Brand film · illustrative, not a live recording” / “品牌短片 · 示意内容，非现场录屏”. `TODO(real-demo)` marks the intended replacement: a 20–30 second native screen recording of Worker assignment → Bot answering a Worker question → Attach/hide while the task continues.
 
 The film uses the same released character GLB, an existing nod clip with a presentation-only lowered upper-arm pose in the final brand scene, Manrope and Noto Sans SC. The original GLB mesh, weights, hands and textures are unchanged; this artwork pose is not a new product feature. Website publication includes only the final MP4/WebP/VTT assets and character license/attribution, not production profiles or raw source models.
 

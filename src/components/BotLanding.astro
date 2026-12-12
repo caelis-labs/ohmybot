@@ -1,7 +1,7 @@
 ---
-import ProductDemo from "./ProductDemo.astro";
+import ProductDemo from './ProductDemo.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Icon from '../components/Icon.astro';
+import Icon from './Icon.astro';
 import content from '../data/bot-content.json';
 import release from '../data/release.json';
 import type { Locale } from '../data/site';
@@ -9,91 +9,85 @@ import type { Locale } from '../data/site';
 const { lang = 'en' } = Astro.props as { lang: Locale };
 const c = content[lang];
 const zh = lang === 'zh-cn';
+const t = (cn:string,en:string) => zh ? cn : en;
 const site = Astro.site ?? new URL('https://ohmybot.si');
-const guide = `${zh ? '/zh-cn' : ''}/docs`;
-const downloads = zh ? '/zh-cn/download/' : '/download/';
-
-const e = c.experience;
-
-const softwareJsonLd = {
-  '@type': 'SoftwareApplication',
-  name: 'CaelisBot',
-  applicationCategory: 'ProductivityApplication',
-  operatingSystem: 'macOS 12+, Windows 10 22H2+, Linux',
-  description: c.metaDescription,
-  url: new URL(zh ? '/zh-cn/' : '/', site).toString(),
-  downloadUrl: new URL(zh ? '/zh-cn/#download' : '/#download', site).toString(),
-  softwareVersion: release.version,
-  license: release.license,
-  sameAs: [release.github],
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-};
-const faqJsonLd = {
-  '@type': 'FAQPage',
-  mainEntity: c.faq.items.map(([question, answer]) => ({
-    '@type': 'Question',
-    name: question,
-    acceptedAnswer: { '@type': 'Answer', text: answer },
-  })),
-};
+const base = zh ? '/zh-cn/' : '/';
+const downloads = base + 'download/';
+const tasks = [
+  t('查找上期笔记','Read show notes'),
+  t('设计电台封面','Design the cover'),
+  t('导出分享图','Export artwork'),
+];
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [softwareJsonLd, faqJsonLd],
+  '@graph': [{
+    '@type': 'SoftwareApplication', name:'Caelis Bot', applicationCategory:'ProductivityApplication',
+    operatingSystem:'macOS 13.3+, Windows 10 22H2+, Linux', description:c.metaDescription,
+    url:new URL(base,site).href, downloadUrl:new URL(downloads,site).href,
+    softwareVersion:release.version, license:release.license, sameAs:[release.github],
+    offers:{ '@type':'Offer', price:'0', priceCurrency:'USD' },
+  },{
+    '@type':'FAQPage',
+    mainEntity: c.faq.items.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}})),
+  }],
 };
 ---
-<SiteLayout
-  lang={lang}
-  title={c.metaTitle}
-  description={c.metaDescription}
-  jsonLd={structuredData}
-  preloadImage="/assets/bot/companion-idle-600.webp"
->
+<SiteLayout lang={lang} title={c.metaTitle} description={c.metaDescription} jsonLd={structuredData} preloadImage="/assets/bot/companion-idle-600.webp">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="horizon" aria-hidden="true"></div>
     <div class="wrap hero-layout">
       <div class="hero-copy">
-
-        <h1 class="hero-enter" id="hero-title">CaelisBot<span>.</span></h1>
-        <p class="hero-promise hero-enter">{e.promise[0]}<br/><span>{e.promise[1]}</span></p>
-        <p class="hero-intro hero-enter">{e.intro}</p>
-        <div class="hero-actions hero-enter">
-          <a class="button primary" href={downloads} data-download-cta data-href-mac={release.macos} data-href-windows={release.windowsSetup} data-href-linux={`${downloads}#linux`} data-href-other={downloads} data-label-mac={c.hero.primary} data-label-windows={c.hero.primaryWindows} data-label-linux={c.hero.primaryLinux} data-label-other={c.nav.download}><span data-download-label>{c.nav.download}</span><Icon name="download" size={18}/></a>
+        <h1 id="hero-title">Caelis Bot<span>.</span></h1>
+        <h2>{c.hero.tagline}</h2>
+        <p>{c.hero.body}</p>
+        <div class="hero-actions">
+          <a class="button primary" id="download" href={downloads} data-download-cta data-href-mac={release.macos} data-href-windows={release.windowsSetup} data-href-linux={downloads+'#linux'} data-href-other={downloads} data-label-mac={c.hero.primary} data-label-windows={c.hero.primaryWindows} data-label-linux={c.hero.primaryLinux} data-label-other={c.nav.download}>
+            <Icon name="download" size={18}/><span data-download-label>{c.nav.download}</span>
+          </a>
+          <a class="button secondary" href="#product">{c.hero.tryDemo}<Icon name="arrow" size={18}/></a>
         </div>
       </div>
-      <div class="hero-portrait hero-enter" data-parallax>
-        <div class="portrait-halo" aria-hidden="true"></div>
-        <span class="portrait-greeting">{zh ? '嗯嗯，交给我吧～' : 'Leave it to me ♡'}<span aria-hidden="true">✦</span></span>
-        <img src="/assets/bot/companion-idle-600.webp" width="600" height="840" fetchpriority="high" alt={zh ? 'CaelisBot 粉色头发的桌面角色' : 'CaelisBot, the pink-haired desktop companion'}/>
+      <div class="desktop-widget">
+        <div class="portrait">
+          <img src="/assets/bot/companion-idle-600.webp" width="600" height="840" fetchpriority="high" alt={t('Caelis Bot 桌面角色','Caelis Bot desktop character')}/>
+          <i></i><i></i><i></i>
+        </div>
+        <div class="task-stack" aria-label={t('演示任务','Demo tasks')}>
+          {tasks.map((task,i)=><a href="#product" data-jump={i}><span class="status-orb" data-status={i===0?'done':i===1?'active':'waiting'} aria-hidden="true"></span>{task}<Icon name="chevron" size={15}/></a>)}
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="story section" id="product" aria-labelledby="product-title">
-    <div class="wrap">
-      <header class="section-heading reveal"><h2 id="product-title">{e.storyTitle[0]}<br/><span>{e.storyTitle[1]}</span></h2></header>
-      <div class="product-stories">
-        {e.steps.map((step, index) => <div class="product-story-row" id={['handoff','decisions','events'][index]}>
-          <article class="product-story-copy"><h3>{step.title}</h3><div>{step.body.split("\n").map(line => <p>{line}</p>)}</div><a class="text-link" href={`${guide}/${index === 2 ? 'events' : 'conversation'}/`}>{step.link}<Icon name="arrow" size={17}/></a></article>
-          <ProductDemo kind={['handoff','decisions','events'][index]} zh={zh}/>
-        </div>)}
+  <section class="wrap section showcase" id="product" aria-labelledby="show-title">
+    <div class="demo-heading">
+      <div><span class="eyebrow">{t('交互演示','Interactive demo')}</span>
+        <h2 id="show-title">{t('给「夜航电台」做一张封面。','Design a cover for Night Radio.')}</h2>
+      </div>
+      <button class="reset" type="button" data-reset><Icon name="reset" size={16}/>{t('重新体验','Start over')}</button>
+    </div>
+    <ProductDemo zh={zh} tasks={tasks}/>
+  </section>
+
+  <section class="features section" id="character" aria-labelledby="feature-title">
+    <div class="wrap feature-grid">
+      <div class="feature-intro reveal">
+        <h2 id="feature-title">{c.experience.title}</h2>
+        <a class="inline-link" href={base+'docs/workspace/'}>{t('工作台指南','Workspace guide')}<Icon name="arrow" size={18}/></a>
+      </div>
+      <div>
+        {c.experience.features.map(([title,label,body],i)=>
+          <article class="feature reveal" id={['models','memory','workers','a2ui'][i]}>
+            <div class="feature-icon"><Icon name={['layers','book','branch','window'][i]} size={23}/></div>
+            <div><h3>{title}</h3><p>{body}</p></div>
+            <a class="detail-link" href={base+'docs/workspace/#section-'+(i+1)} aria-label={label}><Icon name="arrow" size={18}/></a>
+          </article>)}
       </div>
     </div>
   </section>
 
-  <section class="ownership section" id="character" aria-labelledby="ownership-title">
-    <div class="wrap">
-      <div class="ownership-heading reveal"><h2 id="ownership-title">{e.ownershipTitle[0]}<br/><span>{e.ownershipTitle[1]}</span></h2><p class="ownership-intro">{e.ownershipIntro}</p></div>
-      <div class="ownership-grid">
-        <article id="models" class="reveal"><h3>{e.modelsTitle}</h3><p>{e.modelsBody}</p></article>
-        <article id="privacy" class="reveal"><h3>{e.memoryTitle}</h3><p>{e.memoryBody}</p></article>
-      </div>
-    </div>
+  <section class="wrap section faq-layout" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">{c.nav.faq}</h2>
+    <div class="faq-list">{c.faq.items.map(([question, answer],i) => <details id={i===3?'privacy':undefined}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
   </section>
-
-  <section class="faq-section section" id="download" aria-labelledby="faq-title">
-    <div class="wrap">
-      <div class="faq-layout" id="faq"><div class="faq-heading"><h2 id="faq-title">{zh ? '你可能还想知道' : 'A few things to know'}</h2></div><div class="faq-list">{c.faq.items.map(([question, answer]) => <details><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div></div>
-    </div>
-  </section>
-
 </SiteLayout>
