@@ -9,9 +9,9 @@ const { lang = 'en' } = Astro.props as { lang: Locale };
 const c=content[lang], zh=lang==='zh-cn';
 const guide=`${zh?'/zh-cn':''}/docs`;
 ---
-<SiteLayout section="download" lang={lang} title={zh?'下载 CaelisBot':'Download CaelisBot'} description={zh?'选择适合你的电脑的 CaelisBot 版本。':'Get CaelisBot for your computer.'}>
+<SiteLayout section="download" lang={lang} title={zh?'下载 Caelis Bot':'Download Caelis Bot'} description={zh?'选择适合你的电脑的 Caelis Bot 版本。':'Get Caelis Bot for your computer.'}>
 <section class="download-center" id="top">
- <header class="download-intro"><h1>{zh?'下载 CaelisBot':'Download CaelisBot'}</h1><p>{zh?'选择适合你的电脑的版本。':'Choose the version for your computer.'}</p></header>
+ <header class="download-intro"><h1>{zh?'下载 Caelis Bot':'Download Caelis Bot'}</h1><p><a href={guide+'/releases/'}>{release.tag} · {zh?'版本与更新':'Release information'} <Icon name="arrow" size={14}/></a></p></header>
  <div class="platform-grid">{c.download.platforms.map(platform=><article class="platform-tile" id={platform.id} data-platform-card={platform.id}>
   <header class="platform-identity"><PlatformIcon platform={platform.id}/><h2>{platform.name}</h2><span class="platform-architecture">{platform.id==='mac'?'Apple Silicon':platform.id==='windows'?'x64':'x64 / ARM64'}</span></header>
   <div class="platform-content">
