@@ -35,8 +35,28 @@ const structuredData = {
 <SiteLayout lang={lang} title={c.metaTitle} description={c.metaDescription} jsonLd={structuredData} preloadImage="/assets/bot/companion-idle-600.webp">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="horizon" aria-hidden="true"></div>
+    <div class="hero-xmas-snow xmas-only" aria-hidden="true">
+      <svg viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <path id="bot-flake" d="M0-5.5V5.5M-4.7-2.7L4.7 2.7M4.7-2.7L-4.7 2.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </defs>
+        <g class="bot-snow-far">
+          {[[110,64,2.8],[290,148,2.1],[470,74,3.1],[680,126,2.2],[880,58,2.9],[1090,136,2.3],[1310,82,2.7]].map(([x,y,r]) =>
+            <circle cx={x} cy={y} r={r} fill="currentColor" opacity=".52"/>)}
+        </g>
+        <g class="bot-snow-near">
+          {[[186,210,1.2],[420,272,1.0],[640,232,1.3],[940,256,1.1],[1180,218,1.35],[1360,290,1.0]].map(([x,y,s]) =>
+            <use href="#bot-flake" transform={`translate(${x} ${y}) scale(${s})`} opacity=".66"/>)}
+        </g>
+      </svg>
+    </div>
     <div class="wrap hero-layout">
       <div class="hero-copy">
+        <span class="xmas-badge xmas-only" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0L9.5 6.1L16 8L9.5 9.9L8 16L6.5 9.9L0 8L6.5 6.1Z"/></svg>
+          <span>{t('圣诞快乐 · 12月25日','Merry Christmas · Dec 25')}</span>
+          <span class="xmas-berry"></span>
+        </span>
         <h1 id="hero-title">Caelis Bot<span>.</span></h1>
         <h2>{c.hero.tagline}</h2>
         <p>{c.hero.body}</p>
@@ -49,6 +69,20 @@ const structuredData = {
       </div>
       <div class="desktop-widget">
         <div class="portrait">
+          <svg class="portrait-xmas xmas-only" viewBox="0 0 320 420" fill="none" aria-hidden="true">
+            <circle cx="160" cy="186" r="124" stroke="var(--xmas-gold)" stroke-width="1.2" stroke-dasharray="3 8" opacity=".46"/>
+            <g transform="translate(274 72)">
+              <circle r="16" fill="var(--xmas-gold)" opacity=".2"/>
+              <path d="M0-14Q1.2-1.8 11 0Q1.2 1.8 0 14Q-1.2 1.8-11 0Q-1.2-1.8 0-14Z" fill="var(--xmas-gold)"/>
+            </g>
+            <g transform="translate(50 322) rotate(-24)">
+              <path d="M-20 4C-12 -5 -3 -5 7 1C-2 9 -10 10 -20 4Z" fill="var(--xmas-pine)" opacity=".88"/>
+              <path d="M20 6C11 -5 2 -5 -7 0C2 8 11 10 20 6Z" fill="var(--xmas-pine)" opacity=".8"/>
+              <circle cx="-2" cy="1" r="3.1" fill="var(--xmas-berry)"/>
+              <circle cx="4.5" cy=".6" r="2.9" fill="var(--xmas-berry)"/>
+              <circle cx="1.2" cy="6" r="2.8" fill="var(--xmas-berry)"/>
+            </g>
+          </svg>
           <img src="/assets/bot/companion-idle-600.webp" width="600" height="840" fetchpriority="high" alt={t('Caelis Bot 桌面角色','Caelis Bot desktop character')}/>
           <i></i><i></i><i></i>
         </div>

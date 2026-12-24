@@ -5,17 +5,20 @@ const palettes = {
   dusk: ['#181937','#444283','#ac76ad','#ffac95','#514c88','#373967','#202440','#101632','#8c76ad'],
   dawn: ['#dbe8ff','#f2edff','#ffcdbb','#ffdfa3','#aaa0ce','#7778ad','#424971','#292e53','#909fd1'],
   tide: ['#082e4f','#10627c','#47baa9','#ffe5a6','#427f89','#266372','#163a56','#072139','#428499'],
+  'christmas-dusk': ['#0c171e','#17333b','#2b5656','#d8ae74','#2b4b4d','#1c3739','#132729','#0a171a','#355e5f'],
+  'christmas-dawn': ['#d6e6f0','#ebf3f5','#f4dfc7','#fbe2b2','#8aa9a4','#5c807b','#2d504b','#18322f','#7ba1a1'],
 };
 type Tone = keyof typeof palettes;
 export function getStaticPaths() {
-  return ['dawn','dusk','cover-dawn','cover-dusk','cover-tide'].map(scene => ({params:{scene}}));
+  return ['dawn','dusk','christmas-dawn','christmas-dusk','cover-dawn','cover-dusk','cover-tide'].map(scene => ({params:{scene}}));
 }
 
 export const GET: APIRoute = ({params}) => {
   const cover = params.scene!.startsWith('cover-');
   const tone = params.scene!.replace('cover-', '') as Tone;
   const [sky, middle, blush, gold, far, near, hill, ink, water] = palettes[tone];
-  const day = tone === 'dawn';
+  const xmas = tone.startsWith('christmas-');
+  const day = tone === 'dawn' || tone === 'christmas-dawn';
   let seed = 712;
   const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const repeat = (n:number, draw:(i:number)=>string) => Array.from({length:n},(_,i)=>draw(i)).join('');
@@ -47,6 +50,31 @@ export const GET: APIRoute = ({params}) => {
     const h=Math.round((1-x/485)*(64+rand()*116));
     return `<path transform="translate(${x} ${y}) scale(${(h/100).toFixed(2)})" d="M-17 3L-9 -22L-14 -18L-7 -41L-11 -37L-4 -66L-7 -61L0 -100L7 -61L4 -64L11 -38L7 -41L14 -20L9 -23L17 3Z"/>`;
   });
+  const xmasSnow = xmas ? repeat(48, i => {
+    const x = Math.floor(rand()*1600), y = Math.floor(rand()*650);
+    const r = (1.1 + rand()*2.1).toFixed(1);
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#fffdf6" opacity="${(i%3?0.24:0.46).toFixed(2)}"/>`;
+  }) : '';
+  const xmasExtras = xmas ? `
+  <g opacity="${day ? '.36' : '.52'}">
+    <path d="M0 198Q360 112 760 184T1600 132V258Q1140 218 760 250T0 262Z" fill="${day ? '#ffffff' : '#43a082'}" opacity="${day ? '.24' : '.22'}"/>
+    <g transform="translate(1152 178)">
+      <circle r="34" fill="#ffe9a8" opacity="${day ? '.22' : '.24'}"/>
+      <path d="M0-24Q1.5-2.5 18 0Q1.5 2.5 0 24Q-1.5 2.5-18 0Q-1.5-2.5 0-24Z" fill="#fff6d4"/>
+    </g>
+  </g>
+  <g>${xmasSnow}</g>` : '';
+  const xmasLighthouseDecor = xmas ? `
+    <path d="M-24 -128Q0 -116 24 -128M-27 -74Q0 -60 27 -74" fill="none" stroke="#ffdf8a" stroke-width="2.2" opacity=".88"/>
+    <circle cx="-12" cy="-123" r="2.8" fill="#ffeaa8"/><circle cx="0" cy="-120" r="3" fill="#e65b65"/><circle cx="12" cy="-123" r="2.8" fill="#ffeaa8"/>
+    <circle cx="-14" cy="-68" r="2.8" fill="#e65b65"/><circle cx="0" cy="-65" r="3" fill="#ffeaa8"/><circle cx="14" cy="-68" r="2.8" fill="#ffeaa8"/>
+    <path d="M18 -3l39 -30l38 29h-9L57 -22L28 -3Z" fill="#f7f4ec" opacity=".9"/>
+    <g transform="translate(-52 24)">
+      <path d="M-18 0L-9 -20L-14 -17L-6 -37L-10 -35L0 -56L10 -35L6 -37L14 -17L9 -20L18 0Z" fill="#184737"/>
+      <path d="M0 -61L1.6 -56.6L6 -55L1.6 -53.4L0 -49L-1.6 -53.4L-6 -55L-1.6 -56.6Z" fill="#ffe89b"/>
+      <circle cx="-5" cy="-31" r="2.1" fill="#ffe89b"/><circle cx="5" cy="-24" r="2.1" fill="#e65b65"/><circle cx="-4" cy="-14" r="2.1" fill="#ffe89b"/><circle cx="6" cy="-9" r="2.1" fill="#fff4cf"/>
+    </g>` : '';
+  const xmasSnowCap = xmas ? `<path fill="#f7f4ec" opacity="${day ? '.78' : '.42'}" d="M0 719L122 739L265 777L390 818L510 880H470L368 824L250 784L114 748L0 730ZM1600 719L1490 740L1370 777L1240 824L1100 880H1138L1258 830L1382 784L1496 749L1600 730Z"/>` : '';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cover?880:1600}" height="880" viewBox="${cover?'377 0 880 880':'0 0 1600 880'}" preserveAspectRatio="none">
   <defs>
    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".48" stop-color="${middle}"/><stop offset=".7" stop-color="${blush}"/><stop offset=".81" stop-color="${gold}"/></linearGradient>
@@ -57,6 +85,7 @@ export const GET: APIRoute = ({params}) => {
   </defs>
   <path fill="url(#sky)" d="M0 0H1600V880H0Z"/>
   <g fill="#fff" opacity="${day ? .85 : .67}">${stars}</g>
+  ${xmasExtras}
   <g fill="none" stroke="#fff" opacity=".28">
     <path d="M455 323Q822 169 1462 202M570 329Q870 204 1510 235"/>
     <path d="M823 391Q1121 254 1450 265" stroke-dasharray="4 14"/>
@@ -75,7 +104,7 @@ export const GET: APIRoute = ({params}) => {
   <g transform="translate(963 625) scale(${cover?1.06:.78})">
     <path d="M-31 17L-17 -170H18L32 17" fill="#fff0d7"/>
     <path d="M3 -170H18L32 17H9" fill="${far}"/>
-    <path d="M-22 -113h45l3 31h-51Z" fill="#d06162"/>
+    <path d="M-22 -113h45l3 31h-51Z" fill="${xmas ? '#b93b44' : '#d06162'}"/>
     <g fill="${ink}"><path d="M-29 -175H29V-164H-29ZM-23 -207L0 -227L23 -207ZM-19 -207H19V-175H-19Z"/>
     <path d="M-6 -230L0 -243L6 -230ZM-8 -145H-2V-130H-8ZM-11 -61H-3V-44H-11ZM-6 -13H5V16H-6Z"/>
     <path d="M-17 -204H16V-178H-17Z" fill="#ffeb9f"/>
@@ -83,12 +112,14 @@ export const GET: APIRoute = ({params}) => {
     <circle cy="-191" r="55" fill="url(#sun)"/><circle cy="-191" r="10" fill="#ffffec"/>
     <path d="M25 -4l33 -24l31 20v29H25Z" fill="${near}"/><path d="M15 -1l42 -33l41 31h-12L57 -22L26 -1Z"/>
     <path fill="#ffdb8d" d="M44 1h12v11H44ZM68 1h10v11H68Z"/></g>
+    ${xmasLighthouseDecor}
   </g>
   <g fill="${ink}"><path d="M774 729l79 -21l25 -24l80 -9l34 -25l19 8l26 -8l64 36l35 30l99 11Z"/>
     <path d="M488 760h84l-16 13h-52ZM531 691v67h-3Z"/><path d="M524 701l-31 54h31ZM535 710v45h28Z" fill="#fff4dc"/>
     <path d="M0 719L122 739L265 777L390 818L510 880H0ZM1600 719L1490 740L1370 777L1240 824L1100 880H1600Z"/>
     <g transform="translate(0 148) scale(1 .8)">${pines}</g><g transform="translate(1600 110) scale(-.9 .85)">${pines}</g>
   </g>
+  ${xmasSnowCap}
   <g fill="none" stroke="${hill}" stroke-width="3" stroke-linecap="round">
     <path d="M759 504q17 -1 24 9q3 -12 17 -18M817 486q9 0 14 7q4 -8 13 -11M786 469q7 0 10 4q2 -6 9 -7"/>
   </g></svg>`;

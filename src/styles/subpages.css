@@ -105,3 +105,5 @@
   .subpage-header nav{gap:8px;}
 }
 @media(max-width:355px){.subpage-brand>span{display:none;}}
+:root[data-holiday="christmas"] .subpage-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent 5%,var(--xmas-pine) 28%,var(--xmas-gold) 50%,var(--xmas-berry) 72%,transparent 95%);opacity:.5;}
+@media(forced-colors:active){:root[data-holiday="christmas"] .subpage-header::after{display:none;}}
