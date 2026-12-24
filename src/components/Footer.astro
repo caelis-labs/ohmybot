@@ -4,5 +4,5 @@ const { lang = 'en' } = Astro.props as { lang: Locale };
 const zh = lang === 'zh-cn';
 ---
 <footer class="site-footer">
-  <div class="wrap footer-bottom"><a class="footer-brand" href={zh ? '/zh-cn/' : '/'}>Caelis Bot<span>.</span></a><span>© {new Date().getFullYear()} Caelis Labs</span><nav aria-label={zh ? '页脚' : 'Footer'}><a href={zh ? "/zh-cn/docs/" : "/docs/"}>{zh ? "使用指南" : "User guide"}</a><a href={zh ? '/zh-cn/download/' : '/download/'}>{zh ? '下载' : 'Downloads'}</a><a href="#top" aria-label={zh ? '返回顶部' : 'Back to top'}>↑</a></nav></div>
+  <div class="wrap footer-bottom"><a class="footer-brand" href={zh ? '/zh-cn/' : '/'}>Caelis Bot<span>.</span></a><span>© {new Date().getFullYear()} Caelis Labs<svg class="footer-xmas-star xmas-only" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0L9.4 6.2L16 8L9.4 9.8L8 16L6.6 9.8L0 8L6.6 6.2Z"/></svg></span><nav aria-label={zh ? '页脚' : 'Footer'}><a href={zh ? "/zh-cn/docs/" : "/docs/"}>{zh ? "使用指南" : "User guide"}</a><a href={zh ? '/zh-cn/download/' : '/download/'}>{zh ? '下载' : 'Downloads'}</a><a href="#top" aria-label={zh ? '返回顶部' : 'Back to top'}>↑</a></nav></div>
 </footer>
